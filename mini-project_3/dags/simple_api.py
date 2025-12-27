@@ -126,7 +126,7 @@ default_args = {
     'retries': 1
 }
 
-with DAG('open_meteo_etl', default_args=default_args, schedule_interval='0 * * * *', catchup=False) as dag:
+with DAG('open_meteo_etl', default_args=default_args, schedule_interval='* * * * *', catchup=False) as dag:
     extract_task = PythonOperator(
         task_id='extract_weather_data',
         python_callable=extract_weather_data
